@@ -1,13 +1,12 @@
 # Pin to a newer slim Alpine image with patched OS packages.
-FROM nginx:1.28.3-alpine3.23-slim
+FROM nginx:1.30.9-alpine3.24-slim
 
-# Refresh vulnerable runtime packages and remove default nginx files.
+# Refresh remaining vulnerable runtime packages and remove default nginx files.
 RUN apk add --no-cache --upgrade \
-    libcrypto3=3.5.6-r0 \
-    libssl3=3.5.6-r0 \
-    musl=1.2.5-r23 \
-    musl-utils=1.2.5-r23 \
-    zlib=1.3.2-r0 && \
+    busybox=1.37.0-r35 \
+    busybox-binsh=1.37.0-r35 \
+    ssl_client=1.37.0-r35 \
+    zlib=1.4-r0 && \
     rm -rf /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
 
 # Copy custom nginx configuration that runs on port 8080 with security headers
